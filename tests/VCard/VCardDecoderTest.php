@@ -373,6 +373,16 @@ final class VCardDecoderTest extends TestCase
         self::assertStringContainsString('PHOTO;ENCODING=b;PROP-ID=PHOTO-1;TYPE=PNG:iVBORw0KGgo=', $vCard);
     }
 
+    public function testAPhotoGivenAsAUriWithoutValueIsAUri(): void
+    {
+        // Google writes so its vCard 3.0 photos, without VALUE=uri.
+        $result = $this->decode("PHOTO:https://lh3.googleusercontent.com/contacts/abc\r\nLOGO;TYPE=PNG:http://example.com/logo.png\r\n", '3.0');
+
+        self::assertSame([], $result->issues);
+        self::assertSame('https://lh3.googleusercontent.com/contacts/abc', $result->value->media['PHOTO-1']->uri);
+        self::assertSame('http://example.com/logo.png', $result->value->media['LOGO-1']->uri);
+    }
+
     public function testAnEmptyPhotoIsKeptVerbatim(): void
     {
         $result = $this->decode("PHOTO;ENCODING=b;TYPE=JPEG:\r\n", '3.0');
