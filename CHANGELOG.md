@@ -6,6 +6,14 @@ All notable changes to this project are documented in this file. The format foll
 
 ## [Unreleased]
 
+### Fixed
+
+- `VCardDecoder` reads a media type given as the format of an embedded `PHOTO`, `LOGO`, `SOUND` or `KEY`
+  (`PHOTO;ENCODING=b;TYPE=image/png:…`, written by Nextcloud) as that media type: it made a
+  `data:application/octet-stream` URI of it, which no client shows as an image.
+- `VCardDecoder` no longer turns an empty `PHOTO` (or any other empty resource) into an empty `data:` URI:
+  it keeps the property verbatim and reports it, as it does for an empty `EMAIL`.
+
 ## [0.2.4] - 2026-11-22
 
 ### Fixed

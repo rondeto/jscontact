@@ -27,11 +27,14 @@ final class MediaTypes
     }
 
     /**
-     * The media type of a format, if known.
+     * The media type of a format, if known. A known media type is taken as it is: Nextcloud
+     * writes one in place of the format (`PHOTO;ENCODING=b;TYPE=image/png:…`).
      */
     public static function fromFormat(string $format): ?string
     {
-        return self::FORMATS[strtolower($format)] ?? null;
+        $format = strtolower($format);
+
+        return self::FORMATS[$format] ?? (\in_array($format, self::FORMATS, true) ? $format : null);
     }
 
     /**

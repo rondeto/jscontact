@@ -28,8 +28,10 @@ use Rondeto\JSContact\Model\SpeakToAs;
 use Rondeto\JSContact\Model\Title;
 use Rondeto\JSContact\Model\VCardProperty;
 use Rondeto\JSContact\Validation\InvalidCardException;
+use Rondeto\JSContact\VCard\Target;
 use Rondeto\JSContact\VCard\VCardDecoder;
 use Rondeto\JSContact\VCard\VCardEncoder;
+use Rondeto\JSContact\VCard\VCardVersion;
 use Sabre\VObject\Component\VCard;
 use Sabre\VObject\Reader;
 
@@ -358,6 +360,25 @@ final class VCardDecoderTest extends TestCase
         self::assertSame([], $result->issues);
         self::assertCount(1, $result->value->media);
         self::assertStringContainsString(';0=v2-federated', $vCard);
+    }
+
+    public function testAPhotoTypedByItsMediaTypeIsAnImage(): void
+    {
+        // Nextcloud writes a media type where vCard 3.0 has a format ("PNG").
+        $result = $this->decode("PHOTO;ENCODING=b;TYPE=image/png:iVBORw0KGgo=\r\n", '3.0');
+        $vCard = new VCardEncoder()->encode($result->value, new Target(VCardVersion::V30))->value;
+
+        self::assertSame('data:image/png;base64,iVBORw0KGgo=', $result->value->media['PHOTO-1']->uri);
+        self::assertSame([], $result->value->media['PHOTO-1']->vCardParams);
+        self::assertStringContainsString('PHOTO;ENCODING=b;PROP-ID=PHOTO-1;TYPE=PNG:iVBORw0KGgo=', $vCard);
+    }
+
+    public function testAnEmptyPhotoIsKeptVerbatim(): void
+    {
+        $result = $this->decode("PHOTO;ENCODING=b;TYPE=JPEG:\r\n", '3.0');
+
+        self::assertSame([], $result->value->media);
+        self::assertSame(['/vCardProps/0: kept PHOTO verbatim: empty value'], array_map(strval(...), $result->issues));
     }
 
     public function testADerivedFullNameIsNotKept(): void
