@@ -998,6 +998,12 @@ final class Importer
      */
     private function resource(PropertyReader $property): void
     {
+        if ('' === trim($property->text())) {
+            $this->raw($property, 'empty value');
+
+            return;
+        }
+
         $mediaType = $property->parameter('MEDIATYPE');
         $uri = $this->resourceUri($property, $mediaType);
         if (null === $uri) {

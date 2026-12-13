@@ -94,6 +94,14 @@ final class Parser
                 $line = $head.substr($line, $colon);
             }
 
+            // sabre/vobject workaround: before vCard 4.0, sabre reads a PHOTO or LOGO with no
+            // VALUE parameter as base64, so one given as a URI without VALUE=uri (Google writes
+            // PHOTO:https://…) comes out empty. Base64 has no colon: a value with a scheme is a URI.
+            if (\in_array($name, ['PHOTO', 'LOGO'], true) && [] === $valueParts && 0 === preg_match('/;ENCODING=/i', $head) && 1 === preg_match('/^[a-z][a-z0-9+.-]*:/i', substr($line, $colon + 1))) {
+                $head .= ';VALUE=uri';
+                $line = $head.substr($line, $colon);
+            }
+
             // sabre/vobject workaround: keep the raw value, as sabre loses information once it
             // has parsed it. It cannot tell an escaped comma from a list separator in N and ADR,
             // unescapes the values of unknown properties (jCard keeps them raw: RFC 7095,
