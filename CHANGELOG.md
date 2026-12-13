@@ -6,6 +6,8 @@ All notable changes to this project are documented in this file. The format foll
 
 ## [Unreleased]
 
+## [0.2.5] - 2026-12-13
+
 ### Fixed
 
 - `VCardDecoder` reads a media type given as the format of an embedded `PHOTO`, `LOGO`, `SOUND` or `KEY`
@@ -111,7 +113,8 @@ First release.
 - Some sabre/vobject behaviors are worked around, see the `sabre/vobject workaround:` comments. The
   workarounds go once sabre/vobject 5 ships the fixes.
 
-[Unreleased]: https://github.com/rondeto/jscontact/compare/v0.2.4...HEAD
+[Unreleased]: https://github.com/rondeto/jscontact/compare/v0.2.5...HEAD
+[0.2.5]: https://github.com/rondeto/jscontact/compare/v0.2.4...v0.2.5
 [0.2.4]: https://github.com/rondeto/jscontact/compare/v0.2.3...v0.2.4
 [0.2.3]: https://github.com/rondeto/jscontact/compare/v0.2.2...v0.2.3
 [0.2.2]: https://github.com/rondeto/jscontact/compare/v0.2.1...v0.2.2
