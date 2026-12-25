@@ -12,8 +12,8 @@ namespace Rondeto\JSContact\VCard\Internal;
 final readonly class Common
 {
     /**
-     * @param list<string>                       $contexts
-     * @param array<string, string|list<string>> $vCardParams
+     * @param list<string>                          $contexts
+     * @param array<array-key, string|list<string>> $vCardParams
      */
     public function __construct(
         public string $key,

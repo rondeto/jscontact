@@ -12,9 +12,9 @@ namespace Rondeto\JSContact\Json;
 final readonly class ResourceFields
 {
     /**
-     * @param list<string>                       $contexts
-     * @param array<string, string|list<string>> $vCardParams
-     * @param array<array-key, mixed>            $extra
+     * @param list<string>                          $contexts
+     * @param array<array-key, string|list<string>> $vCardParams
+     * @param array<array-key, mixed>               $extra
      */
     public function __construct(
         public string $uri,

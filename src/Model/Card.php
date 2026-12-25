@@ -37,32 +37,32 @@ final class Card
     public const string KIND_APPLICATION = 'application';
 
     /**
-     * @param string|null                         $kind                null means "individual", the default
-     * @param list<string>                        $members             The uid of each member of this group Card
-     * @param array<array-key, Nickname>          $nicknames
-     * @param array<array-key, Organization>      $organizations
-     * @param array<array-key, Title>             $titles
-     * @param array<array-key, Anniversary>       $anniversaries
-     * @param array<array-key, Media>             $media
-     * @param array<array-key, CryptoKey>         $cryptoKeys
-     * @param array<array-key, Directory>         $directories
-     * @param array<array-key, Calendar>          $calendars
-     * @param array<array-key, SchedulingAddress> $schedulingAddresses
-     * @param array<array-key, LanguagePref>      $preferredLanguages
-     * @param array<array-key, Relation>          $relatedTo           The uid of each related Card, and how it relates
-     * @param array<array-key, PersonalInfo>      $personalInfo
-     * @param array<array-key, PatchObject>       $localizations       The Card in other languages, by language tag (RFC 9553, section 2.7.1); see Localizer
-     * @param array<array-key, EmailAddress>      $emails
-     * @param array<array-key, Phone>             $phones
-     * @param array<array-key, Address>           $addresses
-     * @param array<array-key, OnlineService>     $onlineServices
-     * @param array<array-key, Link>              $links
-     * @param array<array-key, Note>              $notes
-     * @param list<string>                        $keywords
-     * @param string|null                         $vCardName           The name of the vCard property this object was converted from (RFC 9555, section 2.15.3)
-     * @param array<string, string|list<string>>  $vCardParams         vCard parameters this object has no property for, in jCard form (RFC 9555, section 2.15.2)
-     * @param list<VCardProperty>                 $vCardProps          vCard properties this Card has no property for (RFC 9555, section 2.15.1)
-     * @param array<array-key, mixed>             $extra               Other properties, as JSON values
+     * @param string|null                           $kind                null means "individual", the default
+     * @param list<string>                          $members             The uid of each member of this group Card
+     * @param array<array-key, Nickname>            $nicknames
+     * @param array<array-key, Organization>        $organizations
+     * @param array<array-key, Title>               $titles
+     * @param array<array-key, Anniversary>         $anniversaries
+     * @param array<array-key, Media>               $media
+     * @param array<array-key, CryptoKey>           $cryptoKeys
+     * @param array<array-key, Directory>           $directories
+     * @param array<array-key, Calendar>            $calendars
+     * @param array<array-key, SchedulingAddress>   $schedulingAddresses
+     * @param array<array-key, LanguagePref>        $preferredLanguages
+     * @param array<array-key, Relation>            $relatedTo           The uid of each related Card, and how it relates
+     * @param array<array-key, PersonalInfo>        $personalInfo
+     * @param array<array-key, PatchObject>         $localizations       The Card in other languages, by language tag (RFC 9553, section 2.7.1); see Localizer
+     * @param array<array-key, EmailAddress>        $emails
+     * @param array<array-key, Phone>               $phones
+     * @param array<array-key, Address>             $addresses
+     * @param array<array-key, OnlineService>       $onlineServices
+     * @param array<array-key, Link>                $links
+     * @param array<array-key, Note>                $notes
+     * @param list<string>                          $keywords
+     * @param string|null                           $vCardName           The name of the vCard property this object was converted from (RFC 9555, section 2.15.3)
+     * @param array<array-key, string|list<string>> $vCardParams         vCard parameters this object has no property for, in jCard form (RFC 9555, section 2.15.2)
+     * @param list<VCardProperty>                   $vCardProps          vCard properties this Card has no property for (RFC 9555, section 2.15.1)
+     * @param array<array-key, mixed>               $extra               Other properties, as JSON values
      */
     public function __construct(
         #[Assert\NotBlank(message: 'must not be empty', allowNull: true)]

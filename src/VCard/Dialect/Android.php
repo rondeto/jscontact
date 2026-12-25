@@ -85,7 +85,7 @@ final readonly class Android implements Dialect
     }
 
     /**
-     * @param array<string, list<string>> $params
+     * @param array<array-key, list<string>> $params
      */
     private function readRelation(VCard $vCard, Property $property, string $name, string $type, string $label, array $params): void
     {
@@ -183,8 +183,8 @@ final readonly class Android implements Dialect
      * Replaces a property, if any, with an X-ANDROID-CUSTOM row, in the same group. Android
      * writes rows of 16 columns.
      *
-     * @param list<string>                $row
-     * @param array<string, list<string>> $params
+     * @param list<string>                   $row
+     * @param array<array-key, list<string>> $params
      */
     private function writeRow(VCard $vCard, ?Property $replaced, array $row, array $params): void
     {

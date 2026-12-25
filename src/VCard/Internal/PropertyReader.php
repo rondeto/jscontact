@@ -26,7 +26,7 @@ final class PropertyReader
     /** Lowercase, as in jCard. */
     public readonly ?string $group;
 
-    /** @var array<string, list<string>> Values by uppercase parameter name */
+    /** @var array<array-key, list<string>> Values by uppercase parameter name */
     private array $parameters = [];
 
     /** @var array<string, true> */
@@ -119,7 +119,7 @@ final class PropertyReader
     /**
      * Unread parameters, other than those about value encoding, and the group, in jCard form.
      *
-     * @return array<string, string|list<string>>
+     * @return array<array-key, string|list<string>>
      */
     public function unreadParameters(): array
     {

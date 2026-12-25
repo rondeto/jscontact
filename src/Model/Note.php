@@ -14,9 +14,9 @@ use Symfony\Component\Validator\Constraints as Assert;
 final class Note
 {
     /**
-     * @param string|null                        $vCardName   The name of the vCard property this object was converted from (RFC 9555, section 2.15.3)
-     * @param array<string, string|list<string>> $vCardParams vCard parameters this object has no property for, in jCard form (RFC 9555, section 2.15.2)
-     * @param array<array-key, mixed>            $extra       Other properties, as JSON values
+     * @param string|null                           $vCardName   The name of the vCard property this object was converted from (RFC 9555, section 2.15.3)
+     * @param array<array-key, string|list<string>> $vCardParams vCard parameters this object has no property for, in jCard form (RFC 9555, section 2.15.2)
+     * @param array<array-key, mixed>               $extra       Other properties, as JSON values
      */
     public function __construct(
         public string $note,
