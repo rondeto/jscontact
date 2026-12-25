@@ -198,7 +198,7 @@ final readonly class Apple implements Dialect
     /**
      * A date as Apple writes it: in extended format, and with year 1604 when it has none.
      *
-     * @return array{string, array<string, list<string>>} The value and the parameters
+     * @return array{string, array<array-key, list<string>>} The value and the parameters
      */
     private function writeDate(Property $property): array
     {

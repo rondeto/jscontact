@@ -347,7 +347,7 @@ final class JsonObject
     /**
      * The vCardParams property (RFC 9555, section 2.15.2).
      *
-     * @return array<string, string|list<string>>
+     * @return array<array-key, string|list<string>>
      */
     public function vCardParams(): array
     {

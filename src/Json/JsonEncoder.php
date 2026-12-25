@@ -430,7 +430,7 @@ final readonly class JsonEncoder
     }
 
     /**
-     * @param array<string, string|list<string>> $parameters
+     * @param array<array-key, string|list<string>> $parameters
      */
     private function vCardParams(array $parameters): ?\stdClass
     {

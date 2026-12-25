@@ -16,12 +16,12 @@ use Symfony\Component\Validator\Constraints as Assert;
 final class LanguagePref
 {
     /**
-     * @param string                             $language    An RFC 5646 language tag, such as "fr" or "de-AT"
-     * @param list<string>                       $contexts
-     * @param int|null                           $pref        1 (most preferred) to 100, among languages of the same contexts
-     * @param string|null                        $vCardName   The name of the vCard property this object was converted from (RFC 9555, section 2.15.3)
-     * @param array<string, string|list<string>> $vCardParams vCard parameters this object has no property for, in jCard form (RFC 9555, section 2.15.2)
-     * @param array<array-key, mixed>            $extra       Other properties, as JSON values
+     * @param string                                $language    An RFC 5646 language tag, such as "fr" or "de-AT"
+     * @param list<string>                          $contexts
+     * @param int|null                              $pref        1 (most preferred) to 100, among languages of the same contexts
+     * @param string|null                           $vCardName   The name of the vCard property this object was converted from (RFC 9555, section 2.15.3)
+     * @param array<array-key, string|list<string>> $vCardParams vCard parameters this object has no property for, in jCard form (RFC 9555, section 2.15.2)
+     * @param array<array-key, mixed>               $extra       Other properties, as JSON values
      */
     public function __construct(
         #[Assert\Regex(Syntax::LANGUAGE_TAG, message: '{{ value }} is not a language tag')]

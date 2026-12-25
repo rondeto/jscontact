@@ -1320,8 +1320,8 @@ final class Importer
      * Picks the FN property that converts to the full name (RFC 9555, section 2.5.2): the
      * one without LANGUAGE that has the least parameters. Others are kept verbatim.
      *
-     * @param string|null                        $derived    The full name the N property gives, when there is one
-     * @param array<string, string|list<string>> $nameParams The parameters N keeps
+     * @param string|null                           $derived    The full name the N property gives, when there is one
+     * @param array<array-key, string|list<string>> $nameParams The parameters N keeps
      */
     private function fullName(bool $hasName, ?string $derived = null, array $nameParams = []): ?PropertyReader
     {

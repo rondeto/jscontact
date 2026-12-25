@@ -551,7 +551,7 @@ final class Exporter
     }
 
     /**
-     * @param array<string, string|list<string>> $vCardParams
+     * @param array<array-key, string|list<string>> $vCardParams
      */
     private function n(?Name $name, array $vCardParams): void
     {
@@ -979,9 +979,9 @@ final class Exporter
      * Writes a resource, as is. vCard 3.0 embeds media as binary, with their format as a TYPE
      * value, and gives other values as URIs with VALUE=uri.
      *
-     * @param list<string>                       $contexts
-     * @param array<string, string|list<string>> $vCardParams
-     * @param array<string, string>              $params
+     * @param list<string>                          $contexts
+     * @param array<array-key, string|list<string>> $vCardParams
+     * @param array<string, string>                 $params
      */
     private function resource(string $name, string $key, string $uri, ?string $mediaType, array $contexts, ?int $pref, ?string $label, array $vCardParams, string $path, array $params = []): void
     {
@@ -1235,13 +1235,13 @@ final class Exporter
      * Adds a property converted from an entry of an Id map: PROP-ID, TYPE, PREF, group and
      * X-ABLabel, and the parameters kept in vCardParams.
      *
-     * @param string|list<string|list<string>>   $value
-     * @param list<string>                       $contexts
-     * @param array<string, string|list<string>> $vCardParams
-     * @param array<string, string>              $params      Property-specific parameters
-     * @param list<string>                       $types       Property-specific TYPE values
-     * @param string|null                        $group       The group to write the property in, if not that of vCardParams
-     * @param bool                               $raw         Whether to write the value as is, see add()
+     * @param string|list<string|list<string>>      $value
+     * @param list<string>                          $contexts
+     * @param array<array-key, string|list<string>> $vCardParams
+     * @param array<string, string>                 $params      Property-specific parameters
+     * @param list<string>                          $types       Property-specific TYPE values
+     * @param string|null                           $group       The group to write the property in, if not that of vCardParams
+     * @param bool                                  $raw         Whether to write the value as is, see add()
      */
     private function entry(string $name, string|array $value, string $key, array $contexts, ?int $pref, ?string $label, array $vCardParams, string $path, array $params = [], array $types = [], ?string $group = null, bool $raw = false): void
     {
@@ -1439,9 +1439,9 @@ final class Exporter
     }
 
     /**
-     * @param string|list<string|list<string>>   $value
-     * @param array<string, string|list<string>> $params
-     * @param bool                               $raw    whether to write the value as is, without escaping
+     * @param string|list<string|list<string>>      $value
+     * @param array<array-key, string|list<string>> $params
+     * @param bool                                  $raw    whether to write the value as is, without escaping
      *
      * sabre/vobject workaround ($raw): depending on the property and the version, sabre picks a
      * binary class that encodes a URI in base64, or a text class that escapes its commas
@@ -1505,9 +1505,9 @@ final class Exporter
     /**
      * vCardParams in sabre/vobject form: uppercase names, without the group.
      *
-     * @param array<string, string|list<string>> $vCardParams
+     * @param array<array-key, string|list<string>> $vCardParams
      *
-     * @return array<string, string|list<string>>
+     * @return array<array-key, string|list<string>>
      */
     private function parameters(array $vCardParams): array
     {
@@ -1524,7 +1524,7 @@ final class Exporter
     /**
      * The objects of a Card that convert to vCard properties.
      *
-     * @return list<object{vCardParams: array<string, string|list<string>>}>
+     * @return list<object{vCardParams: array<array-key, string|list<string>>}>
      */
     private function objects(Card $card): array
     {

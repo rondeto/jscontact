@@ -21,7 +21,7 @@ final class VCardEdit
     /**
      * Replaces a property with another, in the same group.
      *
-     * @param array<string, list<string>> $params
+     * @param array<array-key, list<string>> $params
      */
     public static function replace(VCard $vCard, Property $property, string $name, string $value, array $params): Property
     {
@@ -39,7 +39,7 @@ final class VCardEdit
     /**
      * @param list<string> $except Uppercase names of parameters to leave out
      *
-     * @return array<string, list<string>>
+     * @return array<array-key, list<string>>
      */
     public static function parameters(Property $property, array $except = []): array
     {

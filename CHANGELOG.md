@@ -6,6 +6,13 @@ All notable changes to this project are documented in this file. The format foll
 
 ## [Unreleased]
 
+### Fixed
+
+- `vCardParams` (and `VCardProperty::$parameters`) is typed `array<array-key, string|list<string>>`: a
+  parameter named by a number (`PHOTO;0=v2-federated`, written by Nextcloud) is an integer key in PHP,
+  which `array<string, …>` told static analysis could not happen, so code reading a decoded card, or
+  building one with such a parameter, failed it.
+
 ## [0.2.5] - 2026-12-13
 
 ### Fixed

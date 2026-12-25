@@ -358,7 +358,7 @@ final class VCardDecoderTest extends TestCase
         $vCard = new VCardEncoder()->encode($result->value)->value;
 
         self::assertSame([], $result->issues);
-        self::assertCount(1, $result->value->media);
+        self::assertEquals(['PHOTO-1' => new Media('data:image/png;base64,iVBORw0KGgo=', Media::KIND_PHOTO, vCardParams: ['0' => 'v2-federated'])], $result->value->media);
         self::assertStringContainsString(';0=v2-federated', $vCard);
     }
 
